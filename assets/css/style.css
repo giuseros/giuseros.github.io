@@ -11,7 +11,8 @@
   --code-bg: #f3f4f6;
   --code-text: #24292f;
   --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 2px 8px rgba(16, 24, 40, .04);
-  --maxw: 680px;
+  /* Half the window, never less than 680px (narrower screens: the whole screen) */
+  --maxw: max(680px, 50vw);
 }
 
 html[data-theme="dark"] {
@@ -196,8 +197,22 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: inline; }
   overflow-x: auto;
   font-size: .9rem;
   line-height: 1.55;
+  /* as wide as its longest line, centred; too long for the column: scrolls */
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
 }
 .post-body pre code { background: none; padding: 0; font-size: inherit; }
+
+/* figures (SVGs drawn to fill their width): at most 900px, centred. !important:
+   posts set the figure's margin inline. */
+.post-body figure {
+  max-width: 900px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
 
 .post-nav { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); font-weight: 500; }
 
